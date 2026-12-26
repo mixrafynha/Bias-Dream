@@ -32,9 +32,16 @@ function optimizedPath(src, width, format) {
 
 export default function ResponsiveImage({src, alt, priority = false, sizes = '100vw', ...props}) {
   const file = src.split('/').pop();
+  const recoverOriginal = event => {
+    const image = event.currentTarget;
+    if (image.dataset.fallbackApplied) return;
+    image.dataset.fallbackApplied = 'true';
+    image.removeAttribute('srcset');
+    image.src = src;
+  };
   const widths = imageWidths[file];
   if (!widths || !src.startsWith('/assets/images/')) {
-    return <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchPriority={priority ? 'high' : undefined} {...props}/>;
+    return <img src={src} alt={alt} onError={recoverOriginal} loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchPriority={priority ? 'high' : undefined} {...props}/>;
   }
   const [width, height] = dimensions[file];
   const webp = widths.map(value => `${optimizedPath(src, value, 'webp')} ${value}w`).join(', ');
@@ -42,6 +49,6 @@ export default function ResponsiveImage({src, alt, priority = false, sizes = '10
   return <picture>
     <source type="image/avif" srcSet={avif} sizes={sizes}/>
     <source type="image/webp" srcSet={webp} sizes={sizes}/>
-    <img src={optimizedPath(src, widths[0], 'webp')} srcSet={webp} sizes={sizes} width={width} height={height} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchPriority={priority ? 'high' : undefined} {...props}/>
+    <img src={optimizedPath(src, widths[0], 'webp')} srcSet={webp} sizes={sizes} width={width} height={height} alt={alt} onError={recoverOriginal} loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchPriority={priority ? 'high' : undefined} {...props}/>
   </picture>;
 }
