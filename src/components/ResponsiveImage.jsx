@@ -13,7 +13,7 @@ const imageWidths = {
   'breed-gravel.webp': [480, 768, 1200],
   'breed-chestnut.webp': [320, 480, 768],
   'breed-running.webp': [320, 480, 768],
-  'footer-logo.png': [480, 768, 1500],
+  'footer-logo.png': [480, 768],
 };
 
 const dimensions = {
