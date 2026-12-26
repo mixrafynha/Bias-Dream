@@ -1,5 +1,6 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
+import ResponsiveImage from './ResponsiveImage';
 export default function Footer(){return (
 <footer className={"w3l-footer-29-main py-5"}>
   <div className={"container pt-lg-5 pt-sm-4 pt-2 pb-2"}>
@@ -109,7 +110,7 @@ export default function Footer(){return (
       </div>
       <div className={"col-lg-2 col-md-6 col-sm-8 footer-list-29 mt-lg-0 mt-4 ps-lg-5"}>
         <h6 className={"footer-title-29 footer-brand-title"}>
-          <img src={"/assets/images/footer-logo.png"} alt={"Bia's Dream"} />
+          <ResponsiveImage src="/assets/images/footer-logo.png" alt="Bia's Dream" sizes="330px" />
         </h6>
       </div>
     </div>
