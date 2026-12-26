@@ -40,6 +40,10 @@ export default function ResponsiveImage({src, alt, priority = false, sizes = '10
     image.src = src;
   };
   const widths = imageWidths[file];
+  // Keep the above-the-fold mobile hero independent from generated variants.
+  if (file === 'pomerania-collage.webp') {
+    return <img src={src} alt={alt} onError={recoverOriginal} loading="eager" decoding="sync" fetchPriority="high" {...props}/>;
+  }
   if (!widths || !src.startsWith('/assets/images/')) {
     return <img src={src} alt={alt} onError={recoverOriginal} loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchPriority={priority ? 'high' : undefined} {...props}/>;
   }
