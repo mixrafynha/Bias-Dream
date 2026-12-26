@@ -28,11 +28,12 @@ for (const [file, widths] of files) {
   for (const width of widths) {
     const actual = Math.min(width, meta.width);
     const suffix = `${actual}w`;
+    const avifQuality = file === 'pomerania-collage.webp' ? 78 : 70;
     await sharp(source).resize({ width: actual, withoutEnlargement: true })
       .webp({ quality: 84, effort: 6, smartSubsample: true })
       .toFile(path.join(out, `${base}-${suffix}.webp`));
     await sharp(source).resize({ width: actual, withoutEnlargement: true })
-      .avif({ quality: 70, effort: 7, chromaSubsampling: '4:4:4' })
+      .avif({ quality: avifQuality, effort: 7, chromaSubsampling: '4:4:4' })
       .toFile(path.join(out, `${base}-${suffix}.avif`));
   }
 }

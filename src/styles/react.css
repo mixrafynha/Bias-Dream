@@ -408,6 +408,7 @@ body,#site-header,.home-hero{font-family:'Manrope',Arial,sans-serif;-webkit-font
   .story-photo-top,.story-photo-bottom{width:46%!important;height:52%!important}
 }
 @media (max-width:767px){.breed-intro-benefits{display:none!important}}
+@media (max-width:767px){.breed-intro-dog{margin-top:58px!important}}
 @media screen and (max-width:767px){#site-header,#site-header .navbar{height:60px!important;min-height:60px!important}}
 @media (max-width:767px){
   #site-header .navbar{position:relative!important}
