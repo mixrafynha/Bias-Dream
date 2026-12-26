@@ -8,7 +8,9 @@ const imageWidths = {
   'pomerania-running.webp': [480, 768, 1190],
   'story-kennel.webp': [480, 768, 1083],
   'story-garden.webp': [480, 768, 1254],
-  'breed-gravel.webp': [480, 768, 1211],
+  // Keep these values in sync with public/assets/images/optimized.
+  // The largest generated variant is 1200w (not 1211w).
+  'breed-gravel.webp': [480, 768, 1200],
   'breed-chestnut.webp': [320, 480, 768],
   'breed-running.webp': [320, 480, 768],
   'footer-logo.png': [480, 768, 1500],
